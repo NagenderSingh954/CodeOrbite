@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 
 import {
@@ -40,32 +40,43 @@ import {
   markdown$
 
 } from "@mdxeditor/editor";
-
-
-
 import '@mdxeditor/editor/style.css'
 import EtitorWrapper from './EtitorWrapper';
 import DownloadLogo, { EditorLogo } from './component/logos';
 import socket from '../../utils/socket';
+import { NOTE_EVENTS } from '../../constent/socketEvent';
 
 function NotePad() {
+  const isRemoteUpdate = useRef(false);
   const [spell,setSpell]=useState('');
-  const [text,setText]=useState('')
+  const [text,setText]=useState('');
+  const editorRef=useRef(null)
   useEffect(() => {
-      socket.emit("typing",{spell})
-  
+       if (isRemoteUpdate.current) {
+        isRemoteUpdate.current = false;
+        return;
+    }
    
+    let timer=setTimeout(() => {
+      socket.emit(NOTE_EVENTS.SPELLSEND,{spell})
+    }, 2000);
+    return ()=>{
+      clearTimeout(timer)
+    }
+        
   }, [spell])
 
 
   useEffect(()=>{
-    const handleTest=(data)=>{
-      console.log(data.spell)
-      setText(data.spell)
-    }
-    socket.on("aaya",handleTest)
+      const handleSpell = (data) => {
+        isRemoteUpdate.current=true
+       console.log(data);
+       editorRef.current?.setMarkdown(data)
+        setSpell(data);
+    };
+    socket.on(NOTE_EVENTS.SENDNOTE,handleSpell)
     return ()=>{
-      socket.off("aaya",handleTest)
+      socket.off(NOTE_EVENTS.SENDNOTE,handleSpell)
     }
   },[])
   
@@ -75,13 +86,11 @@ function NotePad() {
       <EtitorWrapper>
         
         <MDXEditor
+          ref={editorRef}
           className='dark-theme flex-1  bg-[#252526] '
           markdown={spell}
           onChange={(markdown)=>{
-            setTimeout(() => {
-              setSpell(markdown)
-            }, 1000);
-      
+            setSpell(markdown)
           }}
           placeholder="All the Perticipant can write Here "
           

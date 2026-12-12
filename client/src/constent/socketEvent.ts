@@ -29,3 +29,10 @@ export enum StreamServiceMsg {
   MIC_STATE = "V",
   SPEAKER_STATE = "W",
 }
+
+
+export enum NOTE_EVENTS {
+    SPELLSEND = "spell",
+    SENDNOTE="sendingNotes",
+    NEWJOINNOTE = "sendNote",
+}

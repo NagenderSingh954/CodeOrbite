@@ -6,9 +6,10 @@ import cors from "cors";
 import { ApiResponce } from './utils/ApiResponce.ts';
 import { corsOptions } from './constant/config.ts';
 import { disconnect } from 'cluster';
-import { ROOM_EVENTS, USER_EVENTS } from './constant/socketEvent.ts';
+import { NOTE_EVENTS, ROOM_EVENTS, USER_EVENTS } from './constant/socketEvent.ts';
 import { StreamServiceMsg } from './constant/messages.ts';
 import { handleSignal } from './services/web-RTC.ts';
+import { handleNoteEmit } from './services/note.ts';
 
 
 const app = express()
@@ -145,12 +146,10 @@ io.on("connection", (socket) => {
     socket.on(StreamServiceMsg.SIGNAL, (data) => {
         handleSignal(io, socket, userMap, data);
     });
-    socket.on("typing", ({ spell }) => {
-        let roomId = socket.data.roomId;
+    socket.on(NOTE_EVENTS.SPELLSEND, ({ spell }) => {
 
-
-        if (!roomId) return
-        socket.to(roomId).emit("aaya", { spell });
+        console.log("Spell Event Received here ",spell)
+        handleNoteEmit(spell,socket);
     })
     socket.on("msg", ({ message, roomId }) => {
         io.to(roomId).emit("msg-received", {

@@ -37,9 +37,10 @@ export enum CODE_EVENTS {
 }
 
 
-export enum TYPING_EVENTS {
-    START_TYPING = "start-typing",
-    STOP_TYPING = "stop-typing",
+export enum NOTE_EVENTS {
+    SPELLSEND = "spell",
+    SENDNOTE="sendingNotes",
+    NEWJOINNOTE = "sendNote",
 }
 
 
