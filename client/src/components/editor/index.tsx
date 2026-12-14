@@ -1,11 +1,15 @@
-import React, { useContext, useRef, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 
 import Editor, { DiffEditor, useMonaco, loader } from '@monaco-editor/react';
 import HtmlCode from '../../context/code';
+import socket from '../../utils/socket';
+import { EDIOT_EVENT } from '../../constent/socketEvent';
+
 
 
 function MonacoEditor() {
   const editorRef = useRef(null);
+  const isRemoteUpdate = useRef(false);
   const [defaultCode, setDefaultCode] = useState(`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,14 +25,55 @@ function MonacoEditor() {
 
   function handleEditorDidMount(editor, monaco) {
     editorRef.current = editor;
+    editor.onDidChangeModelContent((e)=>{
+      if(isRemoteUpdate.current) return;
+      socket.emit(EDIOT_EVENT.UPDATE,e.changes)
+      e.changes.forEach((change) => {
+            console.log({
+                text: change.text,
+                range: change.range,
+                rangeLength: change.rangeLength,
+                rangeOffset: change.rangeOffset
+            });
+        });
+    })
   }
   function handleEditorChange(value,event){
     setCode(value)
+  
   }
+  
+  useEffect(()=>{
+    let handleUpdate=(data)=>{
 
-  // function showValue() {
-  //   alert(editorRef.current.getValue());   //i will implement inn teh future to sent teh requesyt to the backend on this basis 
-  // }    
+      const editor=editorRef.current;
+      if(!editor) return 
+      isRemoteUpdate.current=true
+
+      try {
+         editor.executeEdits(
+          "remote-user",
+          [{
+            range: data.range,
+            text: data.text
+        }]
+      );
+      } finally{
+          isRemoteUpdate.current=false
+
+      }
+
+
+    }
+    socket.on(EDIOT_EVENT.UPDATE,handleUpdate)
+
+    return ()=>{
+      socket.off(EDIOT_EVENT.UPDATE,handleUpdate)
+    }
+  },[])
+  
+
+
   return (
     <>
     {/* <button onClick={showValue}>Show value</button> */}
@@ -54,6 +99,7 @@ function MonacoEditor() {
 
           automaticLayout: true,
           wordWrap: "on",
+          
         }}
       />
 

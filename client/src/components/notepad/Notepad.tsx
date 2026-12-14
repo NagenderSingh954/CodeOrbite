@@ -70,7 +70,6 @@ function NotePad() {
   useEffect(()=>{
       const handleSpell = (data) => {
         isRemoteUpdate.current=true
-       console.log(data);
        editorRef.current?.setMarkdown(data)
         setSpell(data);
     };

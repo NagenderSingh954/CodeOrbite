@@ -36,3 +36,7 @@ export enum NOTE_EVENTS {
     SENDNOTE="sendingNotes",
     NEWJOINNOTE = "sendNote",
 }
+
+export enum EDIOT_EVENT {
+    UPDATE="update"
+}

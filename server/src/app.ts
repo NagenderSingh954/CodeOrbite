@@ -6,10 +6,11 @@ import cors from "cors";
 import { ApiResponce } from './utils/ApiResponce.ts';
 import { corsOptions } from './constant/config.ts';
 import { disconnect } from 'cluster';
-import { NOTE_EVENTS, ROOM_EVENTS, USER_EVENTS } from './constant/socketEvent.ts';
+import { EDIOT_EVENT, NOTE_EVENTS, ROOM_EVENTS, USER_EVENTS } from './constant/socketEvent.ts';
 import { StreamServiceMsg } from './constant/messages.ts';
 import { handleSignal } from './services/web-RTC.ts';
 import { handleNoteEmit } from './services/note.ts';
+import { handleUpdate } from './services/editor.ts';
 
 
 const app = express()
@@ -147,14 +148,16 @@ io.on("connection", (socket) => {
         handleSignal(io, socket, userMap, data);
     });
     socket.on(NOTE_EVENTS.SPELLSEND, ({ spell }) => {
-
-        console.log("Spell Event Received here ",spell)
-        handleNoteEmit(spell,socket);
+        handleNoteEmit(spell, socket);
     })
     socket.on("msg", ({ message, roomId }) => {
         io.to(roomId).emit("msg-received", {
             message
         })
+    })
+    socket.on(EDIOT_EVENT.UPDATE, (data) => {
+  
+        handleUpdate(data[0], socket)
     })
 
 

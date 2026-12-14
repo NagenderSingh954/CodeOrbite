@@ -58,3 +58,6 @@ export enum WEBRTC_EVENTS {
     CALL_USER = "call-user",
     END_CALL = "end-call",
 }
+export enum EDIOT_EVENT {
+    UPDATE="update"
+}
