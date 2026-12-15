@@ -65,10 +65,16 @@ function MonacoEditor() {
 
 
     }
+    let handleInitialCode=(data)=>{
+      //data in obj 
+      setDefaultCode(data.code)
+    }
     socket.on(EDIOT_EVENT.UPDATE,handleUpdate)
+    socket.on(EDIOT_EVENT.NEWJOINEECODE,handleInitialCode)
 
     return ()=>{
       socket.off(EDIOT_EVENT.UPDATE,handleUpdate)
+      socket.off(EDIOT_EVENT.NEWJOINEECODE,handleInitialCode)
     }
   },[])
   

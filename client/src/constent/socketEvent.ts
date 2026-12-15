@@ -38,5 +38,6 @@ export enum NOTE_EVENTS {
 }
 
 export enum EDIOT_EVENT {
-    UPDATE="update"
+    UPDATE="update",
+    NEWJOINEECODE="newjoineecode"
 }

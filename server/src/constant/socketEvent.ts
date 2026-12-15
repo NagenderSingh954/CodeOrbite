@@ -59,5 +59,6 @@ export enum WEBRTC_EVENTS {
     END_CALL = "end-call",
 }
 export enum EDIOT_EVENT {
-    UPDATE="update"
+    UPDATE="update",
+    NEWJOINEECODE="newjoineecode"
 }

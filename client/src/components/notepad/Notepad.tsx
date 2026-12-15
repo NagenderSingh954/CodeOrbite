@@ -73,9 +73,18 @@ function NotePad() {
        editorRef.current?.setMarkdown(data)
         setSpell(data);
     };
+    const handleInitialNote=(data)=>{
+       isRemoteUpdate.current=true
+       editorRef.current?.setMarkdown(data)
+        setSpell(data);
+    }
+
+
     socket.on(NOTE_EVENTS.SENDNOTE,handleSpell)
+    socket.on(NOTE_EVENTS.NEWJOINNOTE,handleInitialNote)
     return ()=>{
       socket.off(NOTE_EVENTS.SENDNOTE,handleSpell)
+      socket.off(NOTE_EVENTS.NEWJOINNOTE,handleInitialNote)
     }
   },[])
   

@@ -11,6 +11,7 @@ import { StreamServiceMsg } from './constant/messages.ts';
 import { handleSignal } from './services/web-RTC.ts';
 import { handleNoteEmit } from './services/note.ts';
 import { handleUpdate } from './services/editor.ts';
+import { defaultCode } from './utils/default.ts';
 
 
 const app = express()
@@ -45,7 +46,8 @@ app.get('/user', (req: Request, res: Response) => {
     )
 })
 
-let userMap = new Map()
+let userMap = new Map();
+let roomData=new Map();
 
 io.on("connection", (socket) => {
 
@@ -64,9 +66,18 @@ io.on("connection", (socket) => {
                 }]
             ])
         }
+        let roominfo={
+            note:"",
+            editor:{
+                code:defaultCode,
+                lang:"html"
+            }
+        }
+     
 
 
         userMap.set(roomId, room)
+        roomData.set(roomId,roominfo)
         socket.join(roomId);
 
         console.log(`${name} created room: ${roomId}`);
@@ -101,6 +112,8 @@ io.on("connection", (socket) => {
         if (room === undefined) {
             return socket.emit(ROOM_EVENTS.ROOM_EXIST, false);
         }
+        let roomNotes=roomData.get(roomId).note
+        let roomcodeinfo=roomData.get(roomId).editor
         const existing = room.participant.get(participantId);
 
         if (existing) {
@@ -127,6 +140,8 @@ io.on("connection", (socket) => {
             userId: participantId,
             name
         })  // exclude the current user 
+        socket.emit(NOTE_EVENTS.NEWJOINNOTE,roomNotes)
+        socket.emit(EDIOT_EVENT.NEWJOINEECODE,roomcodeinfo)// this is the obj for now 
 
         // io.to(roomId).emit("room-info", {
         //     roomId,
@@ -148,7 +163,7 @@ io.on("connection", (socket) => {
         handleSignal(io, socket, userMap, data);
     });
     socket.on(NOTE_EVENTS.SPELLSEND, ({ spell }) => {
-        handleNoteEmit(spell, socket);
+        handleNoteEmit(spell, socket,roomData);
     })
     socket.on("msg", ({ message, roomId }) => {
         io.to(roomId).emit("msg-received", {
@@ -157,7 +172,7 @@ io.on("connection", (socket) => {
     })
     socket.on(EDIOT_EVENT.UPDATE, (data) => {
   
-        handleUpdate(data[0], socket)
+        handleUpdate(data[0], socket,roomData)
     })
 
 
