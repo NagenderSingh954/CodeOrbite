@@ -84,7 +84,7 @@ function MonacoEditor() {
     <>
     {/* <button onClick={showValue}>Show value</button> */}
       <Editor
-        height="90vh"
+        height="100%"
         defaultLanguage='html'
         defaultValue={defaultCode}
         onMount={handleEditorDidMount}

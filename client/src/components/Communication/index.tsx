@@ -24,6 +24,7 @@ interface ParticipantTileProps {
     isSelf?: boolean;
     isCameraOn?: boolean;
     isMicOn?: boolean;
+    trackVersion?: number;
     speakerId?: string | null;
     onAudioOutputError?: (err: unknown) => void;
 }
@@ -35,6 +36,7 @@ function ParticipantTile({
     isSelf = false,
     isCameraOn,
     isMicOn,
+    trackVersion = 0,
     speakerId = null,
     onAudioOutputError,
 }: ParticipantTileProps) {
@@ -43,6 +45,7 @@ function ParticipantTile({
     const hasVideoStream = hasLiveTrack(stream, "video");
     const cameraActive = isCameraOn ?? hasVideoStream;
     const micActive = isMicOn ?? hasLiveTrack(stream, "audio");
+    const showVideo = Boolean(stream && cameraActive && hasVideoStream);
 
     useEffect(() => {
         const video = videoRef.current;
@@ -59,7 +62,7 @@ function ParticipantTile({
         return () => {
             video.srcObject = null;
         };
-    }, [stream, hasVideoStream]);
+    }, [stream, showVideo, trackVersion]);
 
     useEffect(() => {
         if (isSelf || !speakerId) return;
@@ -84,10 +87,10 @@ function ParticipantTile({
                 autoPlay
                 muted={muted}
                 playsInline
-                className={hasVideoStream ? "h-full w-full object-cover" : "hidden"}
+                className={showVideo ? "h-full w-full object-cover" : "hidden"}
             />
 
-            {!hasVideoStream && (
+            {!showVideo && (
                 <div className="w-14 h-14 rounded-full bg-blue-600 flex items-center justify-center text-white text-xl">
                     {getInitialsName(name)}
                 </div>
@@ -205,9 +208,12 @@ function ParticipantLog() {
                         ([userId, remoteUser]: [string, RemoteUser]) => (
                             <ParticipantTile
                                 key={userId}
-                                stream={remoteUser.remoteStream}
+                                stream={remoteUser.remoteStream ?? null}
                                 name={remoteUser.name}
                                 muted={!speakerEnabled}
+                                isCameraOn={remoteUser.isCameraOn}
+                                isMicOn={remoteUser.isMicOn}
+                                trackVersion={remoteUser.trackVersion}
                                 speakerId={selectedSpeakerId}
                                 onAudioOutputError={(err) => reportMediaError("speaker", err)}
                             />

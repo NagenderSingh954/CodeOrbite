@@ -89,8 +89,8 @@ function NotePad() {
   },[])
   
   return (
-    <div>
-      <h1>{text}</h1>
+    <div className="h-full w-full overflow-hidden flex flex-col">
+      {text && <h1>{text}</h1>}
       <EtitorWrapper>
         
         <MDXEditor

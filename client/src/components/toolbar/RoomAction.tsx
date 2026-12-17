@@ -46,7 +46,7 @@ function RoomAction({
   };
 
   return (
-    <div className="flex h-full items-center gap-2">
+    <div className="flex h-full items-center gap-1 sm:gap-2">
       <Tooltip text={displayName} direction="bottom">
         <div className="flex size-7 select-none items-center justify-center rounded-full bg-[#c6f6b6] text-xs font-medium text-black">
           {getInitials(displayName)}
@@ -60,7 +60,7 @@ function RoomAction({
           className="flex cursor-pointer items-center gap-1.5 rounded px-2 py-1 text-sm font-semibold text-white transition-colors hover:bg-white/10"
         >
           <Share className="size-4 stroke-[2]" />
-          <span>Share</span>
+          <span className="hidden sm:inline">Share</span>
         </button>
       </Tooltip>
 

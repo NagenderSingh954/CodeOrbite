@@ -162,6 +162,16 @@ io.on("connection", (socket) => {
     socket.on(StreamServiceMsg.SIGNAL, (data) => {
         handleSignal(io, socket, userMap, data);
     });
+    socket.on(StreamServiceMsg.MEDIA_STATE, ({ camera, mic }: { camera: boolean; mic: boolean }) => {
+        const { roomId, participantId } = socket.data;
+        if (!roomId || !participantId) return;
+
+        socket.to(roomId).emit(StreamServiceMsg.MEDIA_STATE, {
+            userId: participantId,
+            camera,
+            mic,
+        });
+    });
     socket.on(NOTE_EVENTS.SPELLSEND, ({ spell }) => {
         handleNoteEmit(spell, socket,roomData);
     })

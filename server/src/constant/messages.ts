@@ -7,4 +7,5 @@ export enum StreamServiceMsg {
   CAMERA_OFF = "U",
   MIC_STATE = "V",
   SPEAKER_STATE = "W",
+  MEDIA_STATE = "X",
 }

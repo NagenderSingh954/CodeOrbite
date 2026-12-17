@@ -19,8 +19,9 @@ export default function Run() {
               "bg-[#2678ca] "
 						)}>
       <Play aria-hidden="true"
-									className="mr-0 size-4 fill-white sm:mr-1 inline"></Play>
-      <p className='inline'>Run Code</p>
+									className="mr-1 size-4 fill-white inline"></Play>
+      <span className='hidden sm:inline'>Run Code</span>
+      <span className='inline sm:hidden'>Run</span>
     </button>
      <button 
      aria-label="Program arguments and input"

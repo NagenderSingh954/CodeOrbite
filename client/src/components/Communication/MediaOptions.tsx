@@ -185,7 +185,7 @@ function MediaOptions({ camera, setCamera, mic, setMic }: MediaOptionsProps) {
   ];
 
   return (
-    <div ref={containerRef} className="relative flex shrink-0 pt-2 w-full justify-center gap-5">
+    <div ref={containerRef} className="relative flex shrink-0 pt-2 w-full justify-center gap-3 sm:gap-5">
 
       {openMenu && (
         <div
