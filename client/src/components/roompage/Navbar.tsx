@@ -11,8 +11,8 @@ interface NavbarProps {
 }
 
 
-export const Navbar: React.FC<NavbarProps> = ({ onQuickStart }) => {
-const [settings, setSettings] = useState({
+export const Navbar: React.FC<NavbarProps> = () => {
+const [settings] = useState({
   modKey: "",
   notepad: true,
   terminal: true,

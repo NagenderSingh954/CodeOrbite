@@ -1,6 +1,6 @@
-import React, { useContext, useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 
-import Editor, { DiffEditor, useMonaco, loader } from '@monaco-editor/react';
+import Editor from '@monaco-editor/react';
 import HtmlCode from '../../context/code';
 import socket from '../../utils/socket';
 import { EDIOT_EVENT } from '../../constent/socketEvent';
@@ -8,7 +8,7 @@ import { EDIOT_EVENT } from '../../constent/socketEvent';
 
 
 function MonacoEditor() {
-  const editorRef = useRef(null);
+  const editorRef = useRef<any>(null);
   const isRemoteUpdate = useRef(false);
   const [defaultCode, setDefaultCode] = useState(`<!DOCTYPE html>
 <html lang="en">
@@ -23,12 +23,12 @@ function MonacoEditor() {
 </html>`)
     const {setCode}=useContext(HtmlCode)
 
-  function handleEditorDidMount(editor, monaco) {
+  function handleEditorDidMount(editor: any) {
     editorRef.current = editor;
-    editor.onDidChangeModelContent((e)=>{
+    editor.onDidChangeModelContent((e: any)=>{
       if(isRemoteUpdate.current) return;
       socket.emit(EDIOT_EVENT.UPDATE,e.changes)
-      e.changes.forEach((change) => {
+      e.changes.forEach((change: any) => {
             console.log({
                 text: change.text,
                 range: change.range,
@@ -38,13 +38,13 @@ function MonacoEditor() {
         });
     })
   }
-  function handleEditorChange(value,event){
-    setCode(value)
+  function handleEditorChange(value: string | undefined){
+    setCode(value ?? '')
   
   }
   
   useEffect(()=>{
-    let handleUpdate=(data)=>{
+    let handleUpdate=(data: any)=>{
 
       const editor=editorRef.current;
       if(!editor) return 
@@ -65,7 +65,7 @@ function MonacoEditor() {
 
 
     }
-    let handleInitialCode=(data)=>{
+    let handleInitialCode=(data: { code: string })=>{
       //data in obj 
       setDefaultCode(data.code)
     }

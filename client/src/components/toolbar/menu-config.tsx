@@ -55,7 +55,52 @@ import {
   ZoomOut,
 } from "lucide-react";
 
-import type { ToolbarActions } from "./types";
+export interface ToolbarActions {
+  openLocal: () => void;
+  openGitHub: () => void;
+  saveLocal: () => void;
+  saveGitHub: () => void;
+  settings: () => void;
+  leaveRoom: () => void;
+  undo: () => void;
+  redo: () => void;
+  cut: () => void;
+  copy: () => void;
+  paste: () => void;
+  find: () => void;
+  replace: () => void;
+  toggleLineComment: () => void;
+  toggleBlockComment: () => void;
+  uppercase: () => void;
+  lowercase: () => void;
+  titleCase: () => void;
+  sortLinesAscending: () => void;
+  sortLinesDescending: () => void;
+  selectAll: () => void;
+  selectToBracket: () => void;
+  selectHighlights: () => void;
+  copyLineUp: () => void;
+  copyLineDown: () => void;
+  moveLineUp: () => void;
+  moveLineDown: () => void;
+  duplicateSelection: () => void;
+  addCursorAbove: () => void;
+  addCursorBelow: () => void;
+  expandSelection: () => void;
+  shrinkSelection: () => void;
+  commandPalette: () => void;
+  zoomIn: () => void;
+  zoomOut: () => void;
+  foldAll: () => void;
+  unfoldAll: () => void;
+  toggleFold: () => void;
+  toggleNotepadPanel: () => void;
+  toggleTerminalPanel: () => void;
+  toggleWebcamPanel: () => void;
+  toggleSandpackPanel: () => void;
+  manual: () => void;
+  about: () => void;
+}
 
 export interface MenuItem {
   action: keyof ToolbarActions;

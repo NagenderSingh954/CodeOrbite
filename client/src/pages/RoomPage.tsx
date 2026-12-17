@@ -1,5 +1,5 @@
 "use client"
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Group,
   Panel,
@@ -43,13 +43,10 @@ function useMediaQuery(query: string): boolean {
 function RoomPage() {
   const { roomId } = useParams()
   const {
-    stopMedia,
-    stream,
     getMedia,
     createPeer,
     remoteStreams,
     peersRef,
-    handleIncomingSignal
   } = usePeer();
   const hasJoinedRoom = useRef(false);
   const [mediaReady, setMediaReady] = useState(false);

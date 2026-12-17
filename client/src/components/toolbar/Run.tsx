@@ -1,12 +1,11 @@
-import React, { useState } from 'react'
-import { OctagonX, Play,ChevronDown, X  } from "lucide-react";
+import { useState } from 'react'
+import { Play, ChevronDown } from "lucide-react";
 
 import clsx from 'clsx';
 
 
 export default function Run() {
-  const [isRunning,setIsRunning]=useState<boolean>(false);
-  const [dialog,setDialog]=useState<boolean>(false);
+  const [isRunning] = useState<boolean>(false);
 
   // const runfunction =()=>{}
   // const dialogOpenFunctin here 

@@ -1,4 +1,4 @@
-import { File,FoldHorizontal,Folder,Download} from "lucide-react";
+import { Folder, Download } from "lucide-react";
 function EditorLogo() {
   return (
     <div className="flex items-center gap-2 px-1">

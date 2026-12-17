@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 
 import {
@@ -36,8 +36,6 @@ import {
   tablePlugin,
   diffSourcePlugin,
   ButtonWithTooltip,
-  Button,
-  markdown$
 
 } from "@mdxeditor/editor";
 import '@mdxeditor/editor/style.css'
@@ -49,8 +47,8 @@ import { NOTE_EVENTS } from '../../constent/socketEvent';
 function NotePad() {
   const isRemoteUpdate = useRef(false);
   const [spell,setSpell]=useState('');
-  const [text,setText]=useState('');
-  const editorRef=useRef(null)
+  const [text]=useState('');
+  const editorRef=useRef<any>(null)
   useEffect(() => {
        if (isRemoteUpdate.current) {
         isRemoteUpdate.current = false;
@@ -68,12 +66,12 @@ function NotePad() {
 
 
   useEffect(()=>{
-      const handleSpell = (data) => {
+      const handleSpell = (data: string) => {
         isRemoteUpdate.current=true
        editorRef.current?.setMarkdown(data)
         setSpell(data);
     };
-    const handleInitialNote=(data)=>{
+    const handleInitialNote=(data: string)=>{
        isRemoteUpdate.current=true
        editorRef.current?.setMarkdown(data)
         setSpell(data);

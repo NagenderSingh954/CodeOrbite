@@ -17,7 +17,6 @@ import {
 import roomIdGenerate from '../utils/roomcreation.ts';
 import socket from '../utils/socket.ts';
 import { ROOM_EVENTS } from '../constent/socketEvent.ts';
-import type { RoomInfoData, socketData } from '../types.ts';
 
 
 export const HomePage: React.FC = () => {

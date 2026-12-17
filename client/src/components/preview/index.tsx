@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react'
+import { useContext } from 'react'
 import HtmlCode from '../../context/code'
 
 function Preview() {

@@ -276,5 +276,6 @@ export default function useMediaStream() {
         getCamerasDetail,
         getMicsDetail,
         getSpeakersDetail,
+        testingStream,
     };
 }
