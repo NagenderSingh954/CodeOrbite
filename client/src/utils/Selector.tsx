@@ -11,6 +11,8 @@ interface LanguageOption {
 interface SelectorProps {
   value?: string;
   onChange?: (languageId: string) => void;
+  lang:string;
+  setLang: React.Dispatch<React.SetStateAction<string>>;
 }
 
 const monacoLanguages: LanguageOption[] = monaco.languages
@@ -21,7 +23,7 @@ const monacoLanguages: LanguageOption[] = monaco.languages
     extensions: lang.extensions ?? [],
   }));
 
-function Selector({ value, onChange }: SelectorProps) {
+function Selector({ value, onChange ,lang,setLang}: SelectorProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [internalValue, setInternalValue] = useState("html");
@@ -75,7 +77,10 @@ function Selector({ value, onChange }: SelectorProps) {
   const handleSelect = (languageId: string) => {
     if (value === undefined) {
       setInternalValue(languageId);
+      
     }
+    setLang(languageId)
+     
     onChange?.(languageId);
     setIsOpen(false);
     setSearch("");

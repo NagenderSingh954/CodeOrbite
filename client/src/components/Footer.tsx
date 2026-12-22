@@ -7,7 +7,7 @@ import Selector from '../utils/Selector';
 //     name: lang.aliases?.[0] || lang.id
 // })));
 
-function Footer({line,col}) {
+function Footer({line,col,lang,setLang}) {
     
     return (
         <div className='h-5 bg-[#2678ca] relative'>
@@ -18,7 +18,7 @@ function Footer({line,col}) {
                     Language:
                 </span>
                 <div>
-                 <Selector/>
+                 <Selector lang={lang} setLang={setLang}/>
                 </div>
                 <div className='text-sm'>
                     <span>Ln {line},Col {col}</span>

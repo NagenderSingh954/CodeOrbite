@@ -7,10 +7,13 @@ import { EDIOT_EVENT } from '../../constent/socketEvent';
 
 
 
-function MonacoEditor({line,setLine,col,setCol}) {
+function MonacoEditor({setLine,setCol,lang}) {
+
   const editorRef = useRef<any>(null);
   const isRemoteUpdate = useRef(false);
-  const [defaultCode, setDefaultCode] = useState(`<!DOCTYPE html>
+const getDefaultCode = (lang: string) => {
+    if (lang === 'html') {
+        return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -20,7 +23,16 @@ function MonacoEditor({line,setLine,col,setCol}) {
 <body>
 
 </body>
-</html>`)
+</html>`;
+    }
+
+    if (lang === 'javascript') return '// Write JavaScript here';
+    if (lang === 'python') return '# Write Python here';
+
+    return '';
+};
+
+const [defaultCode, setDefaultCode] = useState(() => getDefaultCode(lang));
     const {setCode}=useContext(HtmlCode)
 
   function handleEditorDidMount(editor: any) {
@@ -84,6 +96,9 @@ function MonacoEditor({line,setLine,col,setCol}) {
       socket.off(EDIOT_EVENT.NEWJOINEECODE,handleInitialCode)
     }
   },[])
+  useEffect(() => {
+    setDefaultCode(getDefaultCode(lang));
+}, [lang]);
   
 
 
@@ -92,8 +107,9 @@ function MonacoEditor({line,setLine,col,setCol}) {
     {/* <button onClick={showValue}>Show value</button> */}
       <Editor
         height="100%"
-        defaultLanguage='html'
-        defaultValue={defaultCode}
+        defaultLanguage={lang}
+        language={lang}
+        value={defaultCode}
         onMount={handleEditorDidMount}
         onChange={handleEditorChange}
         theme='vs-dark'

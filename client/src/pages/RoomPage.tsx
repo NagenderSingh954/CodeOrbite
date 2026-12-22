@@ -57,16 +57,18 @@ function RoomPage() {
   const isLargeScreen = useMediaQuery("(min-width: 1024px)");
   const [line,setLine]=useState(0)
   const [col,setCol]=useState(0)
+   const [lang,setLang]=useState('html')
 
   const monacoProp={
-    line,
     setLine,
-    col,
-    setCol
+    setCol,
+    lang
   }
   const footerProp={
     line,
-    col
+    col,
+    lang,
+    setLang
   }
 
   useEffect(() => {
