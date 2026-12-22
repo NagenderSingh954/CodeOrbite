@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import * as monaco from "monaco-editor";
 import { Check, ChevronsUpDown, Search } from "lucide-react";
 
@@ -11,8 +18,8 @@ interface LanguageOption {
 interface SelectorProps {
   value?: string;
   onChange?: (languageId: string) => void;
-  lang:string;
-  setLang: React.Dispatch<React.SetStateAction<string>>;
+  lang?: string;
+  setLang?: Dispatch<SetStateAction<string>>;
 }
 
 const monacoLanguages: LanguageOption[] = monaco.languages
@@ -23,7 +30,7 @@ const monacoLanguages: LanguageOption[] = monaco.languages
     extensions: lang.extensions ?? [],
   }));
 
-function Selector({ value, onChange ,lang,setLang}: SelectorProps) {
+function Selector({ value, onChange, lang, setLang }: SelectorProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [internalValue, setInternalValue] = useState("html");
@@ -31,7 +38,7 @@ function Selector({ value, onChange ,lang,setLang}: SelectorProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const selectedId = value ?? internalValue;
+  const selectedId = value ?? lang ?? internalValue;
 
   const filteredLanguages = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -75,12 +82,10 @@ function Selector({ value, onChange ,lang,setLang}: SelectorProps) {
   }, [isOpen]);
 
   const handleSelect = (languageId: string) => {
-    if (value === undefined) {
+    if (value === undefined && lang === undefined) {
       setInternalValue(languageId);
-      
     }
-    setLang(languageId)
-     
+    setLang?.(languageId);
     onChange?.(languageId);
     setIsOpen(false);
     setSearch("");

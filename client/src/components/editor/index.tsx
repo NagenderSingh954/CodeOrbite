@@ -1,13 +1,24 @@
-import { useContext, useEffect, useRef, useState } from 'react'
+import {
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from 'react'
 
 import Editor from '@monaco-editor/react';
 import HtmlCode from '../../context/code';
 import socket from '../../utils/socket';
 import { EDIOT_EVENT } from '../../constent/socketEvent';
 
+interface MonacoEditorProps {
+  setLine: Dispatch<SetStateAction<number>>;
+  setCol: Dispatch<SetStateAction<number>>;
+  lang: string;
+}
 
-
-function MonacoEditor({setLine,setCol,lang}) {
+function MonacoEditor({ setLine, setCol, lang }: MonacoEditorProps) {
 
   const editorRef = useRef<any>(null);
   const isRemoteUpdate = useRef(false);
@@ -50,7 +61,7 @@ const [defaultCode, setDefaultCode] = useState(() => getDefaultCode(lang));
         });
     })
     
-    editor.onDidChangeCursorPosition((e) => {
+    editor.onDidChangeCursorPosition((e: { position: { lineNumber: number; column: number } }) => {
       setLine(e.position.lineNumber)
       setCol(e.position.column)
         console.log("Line:", e.position.lineNumber);

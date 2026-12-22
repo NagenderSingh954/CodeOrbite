@@ -1,13 +1,15 @@
+import type { Dispatch, SetStateAction } from 'react';
 import { Languages } from 'lucide-react'
 import Selector from '../utils/Selector';
 
+interface FooterProps {
+    line: number;
+    col: number;
+    lang: string;
+    setLang: Dispatch<SetStateAction<string>>;
+}
 
-// console.log(languages.map(lang => ({
-//     id: lang.id,
-//     name: lang.aliases?.[0] || lang.id
-// })));
-
-function Footer({line,col,lang,setLang}) {
+function Footer({ line, col, lang, setLang }: FooterProps) {
     
     return (
         <div className='h-5 bg-[#2678ca] relative'>
