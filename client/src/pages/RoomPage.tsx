@@ -17,6 +17,7 @@ import socket from '../utils/socket.ts';
 import { ROOM_EVENTS, StreamServiceMsg, USER_EVENTS } from '../constent/socketEvent.ts';
 import ParticipantLog from '../components/Communication/index.tsx';
 import { usePeer } from '../hooks/usePeer.tsx';
+import Footer from '../components/Footer.tsx';
 
 type MobileTab = "code" | "preview" | "notes" | "terminal" | "call";
 
@@ -54,6 +55,19 @@ function RoomPage() {
 
   const isMobile = useMediaQuery("(max-width: 767px)");
   const isLargeScreen = useMediaQuery("(min-width: 1024px)");
+  const [line,setLine]=useState(0)
+  const [col,setCol]=useState(0)
+
+  const monacoProp={
+    line,
+    setLine,
+    col,
+    setCol
+  }
+  const footerProp={
+    line,
+    col
+  }
 
   useEffect(() => {
     let active = true;
@@ -177,7 +191,7 @@ function RoomPage() {
             <div className="min-h-0 flex-1 p-1.5">
               <HtmlProvider>
                 <div className={activeMobileTab === "code" ? "h-full w-full rounded-lg bg-gray-900 overflow-hidden" : "hidden"}>
-                  <MonacoEditor />
+                  <MonacoEditor {...monacoProp}/>
                 </div>
 
                 <div className={activeMobileTab === "preview" ? "h-full w-full rounded-lg bg-gray-900 overflow-hidden" : "hidden"}>
@@ -248,7 +262,7 @@ function RoomPage() {
                     <Group orientation={isLargeScreen ? "horizontal" : "vertical"}>
                       <Panel defaultSize="50%" minSize="15%">
                         <div className="h-full rounded-lg bg-gray-900 overflow-hidden">
-                          <MonacoEditor />
+                          <MonacoEditor {...monacoProp}/>
                         </div>
                       </Panel>
                       <Separator
@@ -286,6 +300,9 @@ function RoomPage() {
             </Panel>
           </Group>
         )}
+      </div>
+      <div className='w-full'>
+        <Footer {...footerProp}/>
       </div>
     </div>
   )

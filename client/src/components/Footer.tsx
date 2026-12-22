@@ -1,0 +1,32 @@
+import { Languages } from 'lucide-react'
+import Selector from '../utils/Selector';
+
+
+// console.log(languages.map(lang => ({
+//     id: lang.id,
+//     name: lang.aliases?.[0] || lang.id
+// })));
+
+function Footer({line,col}) {
+    
+    return (
+        <div className='h-5 bg-[#2678ca] relative'>
+            <div className='absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2'>
+                <Languages size={17} className="text-white" />
+
+                <span className='text-sm text-white'>
+                    Language:
+                </span>
+                <div>
+                 <Selector/>
+                </div>
+                <div className='text-sm'>
+                    <span>Ln {line},Col {col}</span>
+                </div>
+            </div>
+
+        </div>
+    )
+}
+
+export default Footer

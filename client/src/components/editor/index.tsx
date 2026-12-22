@@ -7,7 +7,7 @@ import { EDIOT_EVENT } from '../../constent/socketEvent';
 
 
 
-function MonacoEditor() {
+function MonacoEditor({line,setLine,col,setCol}) {
   const editorRef = useRef<any>(null);
   const isRemoteUpdate = useRef(false);
   const [defaultCode, setDefaultCode] = useState(`<!DOCTYPE html>
@@ -37,6 +37,13 @@ function MonacoEditor() {
             });
         });
     })
+    
+    editor.onDidChangeCursorPosition((e) => {
+      setLine(e.position.lineNumber)
+      setCol(e.position.column)
+        console.log("Line:", e.position.lineNumber);
+        console.log("Column:", e.position.column);
+    });
   }
   function handleEditorChange(value: string | undefined){
     setCode(value ?? '')
