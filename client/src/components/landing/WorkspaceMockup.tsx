@@ -25,7 +25,7 @@ export const WorkspaceMockup: React.FC = () => {
           <div className="w-3 h-3 rounded-full bg-rose-500/80 border border-rose-600/50"></div>
           <div className="w-3 h-3 rounded-full bg-amber-500/80 border border-amber-600/50"></div>
           <div className="w-3 h-3 rounded-full bg-emerald-500/80 border border-emerald-600/50"></div>
-          <span className="ml-2 text-xs font-mono text-slate-400 font-medium">DevMeet Collaborative IDE</span>
+          <span className="ml-2 text-xs font-mono text-slate-400 font-medium">CodeOrbite Collaborative IDE</span>
         </div>
 
         {/* Room badge in header */}
@@ -118,11 +118,11 @@ export const WorkspaceMockup: React.FC = () => {
         <div className="space-y-1 text-slate-300 pr-40 sm:pr-48 select-none">
           <div className="flex gap-4">
             <span className="text-slate-600 select-none w-6 text-right">1</span>
-            <span className="text-purple-400">import</span> <span className="text-slate-100">{'{ createDevMeetRoom }'}</span> <span className="text-purple-400">from</span> <span className="text-emerald-400">'@devmeet/engine'</span>;
+            <span className="text-purple-400">import</span> <span className="text-slate-100">{'{ createCodeOrbiteRoom }'}</span> <span className="text-purple-400">from</span> <span className="text-emerald-400">'@codeorbite/engine'</span>;
           </div>
           <div className="flex gap-4">
             <span className="text-slate-600 select-none w-6 text-right">2</span>
-            <span className="text-purple-400">import</span> <span className="text-slate-100">{'{ useWebRTCPeers }'}</span> <span className="text-purple-400">from</span> <span className="text-emerald-400">'@devmeet/video-voice'</span>;
+            <span className="text-purple-400">import</span> <span className="text-slate-100">{'{ useWebRTCPeers }'}</span> <span className="text-purple-400">from</span> <span className="text-emerald-400">'@codeorbite/video-voice'</span>;
           </div>
           <div className="flex gap-4 text-slate-600">
             <span className="w-6 text-right">3</span>
@@ -165,7 +165,7 @@ export const WorkspaceMockup: React.FC = () => {
           <div className="flex gap-4 items-center">
             <span className="text-slate-600 select-none w-6 text-right">12</span>
             <div className="pl-4 flex items-center flex-wrap gap-1">
-              <span className="text-purple-400">return</span> <span className="text-slate-100">&lt;<span className="text-rose-400">DevMeetRoom</span> stream={'{stream}'}</span>
+              <span className="text-purple-400">return</span> <span className="text-slate-100">&lt;<span className="text-rose-400">CodeOrbiteRoom</span> stream={'{stream}'}</span>
               {/* Animated Collaborator Cursor */}
               <div className="relative inline-flex items-center">
                 <span className="w-[2px] h-4 bg-indigo-400 inline-block animate-cursor-blink"></span>

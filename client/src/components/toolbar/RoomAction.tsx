@@ -7,6 +7,8 @@ import {
   LogOut,
 } from "lucide-react";
 import Tooltip from "../../utils/Tooltip";
+import socket from "../../utils/socket";
+import { Navigate, useNavigate } from "react-router-dom";
 
 interface RoomActionProps {
   name?: string;
@@ -31,6 +33,7 @@ function RoomAction({
   onLeave,
 }: RoomActionProps) {
   const [cursorEnabled, setCursorEnabled] = useState(false);
+  const navigate = useNavigate();
 
   const displayName =
     name ||
@@ -44,6 +47,7 @@ function RoomAction({
     setCursorEnabled(next);
     onToggleCursor?.(next);
   };
+  
 
   return (
     <div className="flex h-full items-center gap-1 sm:gap-2">
@@ -100,7 +104,7 @@ function RoomAction({
           aria-label="Leave room"
           className="flex cursor-pointer items-center justify-center rounded p-1.5 text-red-500 transition-colors hover:bg-red-500/15 hover:text-red-400"
         >
-          <LogOut className="size-4 stroke-[2.25]" />
+          <LogOut className="size-4 stroke-[2.25]"  />
         </button>
       </Tooltip>
     </div>

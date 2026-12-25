@@ -23,7 +23,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onQuickStart }) => {
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-extrabold text-xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
-                Dev<span className="text-indigo-400">Meet</span>
+                Code<span className="text-indigo-400">Orbite</span>
               </span>
               <span className="px-1.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-md">
                 v1.0

@@ -77,7 +77,7 @@ export default function useMediaStream() {
     
             ctx.fillStyle = "white";
             ctx.font = "30px Arial";
-            ctx.fillText("DevMeet Test Stream", 100, 240);
+            ctx.fillText("CodeOrbite Test Stream", 100, 240);
     
             ctx.fillStyle = "yellow";
             ctx.fillRect(x, 300, 50, 50);

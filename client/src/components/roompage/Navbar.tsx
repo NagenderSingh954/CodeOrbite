@@ -4,6 +4,8 @@ import { createMenuConfig } from '../toolbar/menu-config.tsx';
 import Run from '../toolbar/Run.tsx';
 import RoomAction from '../toolbar/RoomAction.tsx';
 import { getInitialsName } from '../../utils/name.ts';
+import socket from '../../utils/socket.ts';
+import { useNavigate } from 'react-router-dom';
 
 
 interface NavbarProps {
@@ -22,6 +24,7 @@ const [settings] = useState({
 const [userName, setUserName] = useState("")
 const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 const mobileMenuRef = useRef<HTMLDivElement>(null);
+const navigate=useNavigate()
 
 useEffect(() => {
   if (!mobileMenuOpen) return;
@@ -48,6 +51,12 @@ useEffect(()=>{
   let rawName=sessionStorage.getItem("devmeet_name")||"US"
  setUserName( getInitialsName(rawName));
 },[])
+const leaveRoom=()=>{
+     socket.disconnect();
+     localStorage.clear();
+     sessionStorage.clear();
+      navigate('/')
+  }
 
 
 
@@ -89,7 +98,7 @@ useEffect(()=>{
           <Run/>
       </div>
       <div className='h-full shrink-0'>
-          <RoomAction name={userName}/>
+          <RoomAction name={userName} onLeave={leaveRoom}/>
       </div>
     </nav>
   );

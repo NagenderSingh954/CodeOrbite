@@ -12,7 +12,7 @@ export const Footer: React.FC = () => {
             <Code2 className="w-4 h-4" />
           </div>
           <div>
-            <span className="text-white font-bold text-sm tracking-tight">DevMeet</span>
+            <span className="text-white font-bold text-sm tracking-tight">CodeOrbite</span>
             <span className="text-xs text-slate-500 block">Live Collaborative Coding, Video & Voice</span>
           </div>
         </div>

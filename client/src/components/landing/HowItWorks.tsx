@@ -38,7 +38,7 @@ export const HowItWorks: React.FC = () => {
             Three Steps to Pair
           </span>
           <h2 className="text-3xl font-extrabold text-white mt-3 tracking-tight">
-            How DevMeet Powers Your Session
+            How CodeOrbite Powers Your Session
           </h2>
           <p className="mt-3 text-slate-400 text-sm sm:text-base">
             No signup barriers, no extension configurations. Just open your browser, invite a partner, and build together.

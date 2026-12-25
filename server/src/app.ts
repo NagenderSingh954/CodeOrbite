@@ -205,6 +205,7 @@ io.on("connection", (socket) => {
             "ROOM_UPDATED",
             [...room.participant.values()]
         );
+        
     });
 
 

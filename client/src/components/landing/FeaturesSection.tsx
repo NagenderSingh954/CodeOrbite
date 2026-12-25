@@ -69,7 +69,7 @@ export const FeaturesSection: React.FC = () => {
             Everything You Need for <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Live Collaboration</span>
           </h2>
           <p className="mt-4 text-slate-400 text-base sm:text-lg">
-            Stop switching between Discord, Google Meet, and VS Code Live Share. DevMeet unites code, video, and voice into one unified browser workspace.
+            Stop switching between Discord, Google Meet, and VS Code Live Share. CodeOrbite unites code, video, and voice into one unified browser workspace.
           </p>
         </div>
 
