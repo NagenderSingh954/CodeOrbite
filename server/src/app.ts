@@ -4,7 +4,7 @@ import { Server } from "socket.io";
 import 'dotenv/config';
 import cors from "cors";
 import { ApiResponce } from './utils/ApiResponce.ts';
-import { corsOptions } from './constant/config.ts';
+import { allowedOrigins, corsOptions } from './constant/config.ts';
 import { disconnect } from 'cluster';
 import { EDIOT_EVENT, NOTE_EVENTS, ROOM_EVENTS, USER_EVENTS } from './constant/socketEvent.ts';
 import { StreamServiceMsg } from './constant/messages.ts';
@@ -23,7 +23,7 @@ app.use(express.json())
 app.use(express.urlencoded())
 app.use(express.static('public'))
 
-const allowedOrigins = process.env.CORS_ORIGIN?.split(',').map(origin => origin.trim()) ?? ["http://localhost:5173"];
+
 
 
 app.use(

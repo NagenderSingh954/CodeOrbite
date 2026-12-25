@@ -1,12 +1,10 @@
+const allowedOrigins = process.env.CORS_ORIGIN?.split(',').map(origin => origin.trim()) ?? ["http://localhost:5173"];
+
+
 const corsOptions = {
-  origin: [
-    "http://localhost:5173",
-    "http://localhost:4173",
-    "http://localhost:5174",
-    process.env.CORS_ORIGIN ?? "http://localhost:5173"
-  ],
+  origin: allowedOrigins,
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true,
 };
 
-export {corsOptions}
+export {corsOptions,allowedOrigins}
