@@ -20,7 +20,7 @@ interface MonacoEditorProps {
 
 function MonacoEditor({ setLine, setCol, lang }: MonacoEditorProps) {
 
-  const editorRef = useRef<any>(null);
+  const { editorRef } = useContext(HtmlCode);
   const isRemoteUpdate = useRef(false);
 const getDefaultCode = (lang: string) => {
     if (lang === 'html') {

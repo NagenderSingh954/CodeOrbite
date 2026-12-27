@@ -185,13 +185,14 @@ function RoomPage() {
   ];
 
   return (
+    <HtmlProvider>
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-gray-950 text-white">
       <Navbar />
       <div className="min-h-0 flex-1 w-full">
         {isMobile ? (
           <div className="flex h-full w-full flex-col">
             <div className="min-h-0 flex-1 p-1.5">
-              <HtmlProvider>
+             
                 <div className={activeMobileTab === "code" ? "h-full w-full rounded-lg bg-gray-900 overflow-hidden" : "hidden"}>
                   <MonacoEditor {...monacoProp}/>
                 </div>
@@ -211,7 +212,7 @@ function RoomPage() {
                 <div className={activeMobileTab === "call" ? "h-full w-full rounded-lg bg-gray-900 p-3 overflow-hidden" : "hidden"}>
                   <ParticipantLog />
                 </div>
-              </HtmlProvider>
+         
             </div>
 
             <nav
@@ -259,7 +260,7 @@ function RoomPage() {
 
             <Panel defaultSize="60%" minSize="30%">
               <Group orientation="vertical">
-                <HtmlProvider>
+           
                   <Panel defaultSize="75%" minSize="17%">
                     <Group orientation={isLargeScreen ? "horizontal" : "vertical"}>
                       <Panel defaultSize="50%" minSize="15%">
@@ -289,7 +290,7 @@ function RoomPage() {
                       <Terminal />
                     </div>
                   </Panel>
-                </HtmlProvider>
+       
               </Group>
             </Panel>
 
@@ -307,6 +308,7 @@ function RoomPage() {
         <Footer {...footerProp}/>
       </div>
     </div>
+    </HtmlProvider>
   )
 }
 

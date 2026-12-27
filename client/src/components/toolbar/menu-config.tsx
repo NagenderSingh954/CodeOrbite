@@ -54,6 +54,10 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import socket from "../../utils/socket";
+import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import HtmlCode from "../../context/code";
 
 export interface ToolbarActions {
   openLocal: () => void;
@@ -420,3 +424,43 @@ export const createMenuConfig = (
 
   return menuConfig;
 };
+
+export const useMenuActions=()=>{
+  const navigate = useNavigate();
+  const { editorRef } = useContext(HtmlCode);
+   const actionHandlers: Record<string, () => void> ={
+    openLocal:()=>{
+       const openingfile=(onFileRead: (content: string) => void)=>{
+        const input=document.createElement("input")
+        input.type="file"
+        input.onchange=async()=>{
+          const file=input.files?.[0]
+          if(!file) return;
+          const content=await file.text()
+          onFileRead(content)
+        }
+
+        input.click();
+
+       }
+
+       openingfile((s)=>{
+        editorRef.current?.setValue(s);
+       })
+    },
+      leaveRoom:()=>{
+     socket.disconnect();
+     localStorage.clear();
+     sessionStorage.clear();
+      navigate('/')
+  }
+
+
+   }
+
+ const handleActions=(action:string)=>{
+
+  actionHandlers[action]?.();
+}
+  return {handleActions}
+}

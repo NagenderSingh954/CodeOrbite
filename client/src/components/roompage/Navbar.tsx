@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Menu } from 'lucide-react';
-import { createMenuConfig } from '../toolbar/menu-config.tsx';
+import { createMenuConfig, useMenuActions } from '../toolbar/menu-config.tsx';
 import Run from '../toolbar/Run.tsx';
 import RoomAction from '../toolbar/RoomAction.tsx';
 import { getInitialsName } from '../../utils/name.ts';
@@ -15,7 +15,7 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = () => {
 const [settings] = useState({
-  modKey: "",
+  modKey: "Ctrl",
   notepad: true,
   terminal: true,
   webcam: true,
@@ -58,11 +58,14 @@ const leaveRoom=()=>{
       navigate('/')
   }
 
+  const {handleActions}=useMenuActions()
+
+
 
 
   return (
     <nav className='relative h-10 shrink-0 flex items-center px-2 sm:px-3 bg-[#3c3c3c] justify-between gap-2'>
-      <div ref={mobileMenuRef} className="relative flex items-center">
+      <div ref={mobileMenuRef} className="relative flex items-center ">
         <button
           type="button"
           aria-label="Open menu"
@@ -88,13 +91,31 @@ const leaveRoom=()=>{
           </div>
         )}
 
-        <div className="hidden md:flex items-center">
+        <div className="hidden md:flex items-center absolute">
           {menuButton.map((e)=>(
-            <button key={e.label} className='text-sm p-2 hover:bg-white/10 rounded'>{e.label}</button>
+            <div key={e.label} className='relative group'>
+            <button  className='text-sm p-2 hover:bg-white/10 rounded'>{e.label}</button>
+            <div className='hidden group-hover:block  absolute w-max min-w-[180px] max-w-[400px] top-[100%] left-0 z-50 bg-[#171717] text-white p-2 rounded-xl'>
+              {e.items.map((item)=>
+              item=="separator"?(
+                <hr className="my-1 border-white/10" />
+              ):(
+                <button 
+                key={item.label} 
+                onClick={()=>handleActions(item.action)}
+                className='flex flex-row p-2 hover:bg-white/10 items-center w-full text-[14px]'>
+               
+                  <p>{item.icon}</p>
+                <p className='mr-2'>{item.label}</p>
+                <p className='ml-auto text-[#767575]'>{item.shortcut}</p>
+                </button>
+              ))}
+            </div>
+              </div>
           ))}
         </div>
       </div>
-      <div className="shrink-0">
+      <div className="shrink-0 absolute left-1/2 -translate-x-1/2 z-50">
           <Run/>
       </div>
       <div className='h-full shrink-0'>

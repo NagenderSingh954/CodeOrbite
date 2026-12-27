@@ -7,8 +7,8 @@ import {
   LogOut,
 } from "lucide-react";
 import Tooltip from "../../utils/Tooltip";
-import socket from "../../utils/socket";
-import { Navigate, useNavigate } from "react-router-dom";
+// import socket from "../../utils/socket";
+// import {useNavigate } from "react-router-dom";
 
 interface RoomActionProps {
   name?: string;
@@ -33,7 +33,7 @@ function RoomAction({
   onLeave,
 }: RoomActionProps) {
   const [cursorEnabled, setCursorEnabled] = useState(false);
-  const navigate = useNavigate();
+  
 
   const displayName =
     name ||
