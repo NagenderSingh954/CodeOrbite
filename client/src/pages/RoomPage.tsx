@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import {
   Group,
   Panel,
@@ -10,7 +10,6 @@ import { Navbar } from '../components/roompage/Navbar.tsx';
 import Notepad from '../components/notepad/Notepad.tsx';
 import MonacoEditor from '../components/editor';
 import Preview from '../components/preview/index.tsx';
-import HtmlProvider from '../context/Providet.tsx';
 import Terminal from '../components/Terminal.tsx';
 import { useParams } from 'react-router-dom';
 import socket from '../utils/socket.ts';
@@ -18,6 +17,7 @@ import { ROOM_EVENTS, StreamServiceMsg, USER_EVENTS } from '../constent/socketEv
 import ParticipantLog from '../components/Communication/index.tsx';
 import { usePeer } from '../hooks/usePeer.tsx';
 import Footer from '../components/Footer.tsx';
+import HtmlCode from '../context/code.ts';
 
 type MobileTab = "code" | "preview" | "notes" | "terminal" | "call";
 
@@ -49,15 +49,18 @@ function RoomPage() {
     remoteStreams,
     peersRef,
   } = usePeer();
-  const hasJoinedRoom = useRef(false);
-  const [mediaReady, setMediaReady] = useState(false);
+  const hasJoinedRoom = useRef<boolean>(false);
+  const [mediaReady, setMediaReady] = useState<boolean>(false);
   const [activeMobileTab, setActiveMobileTab] = useState<MobileTab>("code");
 
   const isMobile = useMediaQuery("(max-width: 767px)");
   const isLargeScreen = useMediaQuery("(min-width: 1024px)");
   const [line,setLine]=useState(0)
   const [col,setCol]=useState(0)
-   const [lang,setLang]=useState('html')
+  const [lang,setLang]=useState('html')
+  const {notePadView,terminalView,webcampView,liveView}=useContext(HtmlCode)
+
+  
 
   const monacoProp={
     setLine,
@@ -185,9 +188,9 @@ function RoomPage() {
   ];
 
   return (
-    <HtmlProvider>
+  
     <div className="flex h-dvh w-full flex-col overflow-hidden bg-gray-950 text-white">
-      <Navbar />
+      <Navbar/>
       <div className="min-h-0 flex-1 w-full">
         {isMobile ? (
           <div className="flex h-full w-full flex-col">
@@ -250,11 +253,11 @@ function RoomPage() {
           </div>
         ) : (
           <Group orientation="horizontal">
-            <Panel defaultSize="20%" minSize="12%">
+            { notePadView && (<Panel defaultSize="20%" minSize="12%">
               <div className="h-full rounded-lg bg-gray-900 overflow-hidden">
                 <Notepad />
               </div>
-            </Panel>
+            </Panel>)}
 
             <Separator className="w-[1px] cursor-col-resize hover:bg-blue-500" />
 
@@ -275,32 +278,32 @@ function RoomPage() {
                             : "h-0.5 cursor-row-resize hover:bg-blue-500"
                         }
                       />
-                      <Panel defaultSize="50%" minSize="15%">
+                      {liveView && (<Panel defaultSize="50%" minSize="15%">
                         <div className="h-full rounded-lg bg-gray-900 overflow-hidden">
                           <Preview />
                         </div>
-                      </Panel>
+                      </Panel>)}
                     </Group>
                   </Panel>
 
                   <Separator className="h-0.5 cursor-row-resize hover:bg-blue-500" />
 
-                  <Panel defaultSize="25%" minSize="17%">
+                  {terminalView && (<Panel defaultSize="25%" minSize="17%">
                     <div className="h-full rounded-lg bg-gray-800 overflow-hidden">
                       <Terminal />
                     </div>
-                  </Panel>
+                  </Panel>)}
        
               </Group>
             </Panel>
 
             <Separator className="w-0.5 cursor-col-resize hover:bg-blue-500" />
 
-            <Panel defaultSize="20%" minSize="12%">
+            {webcampView && (<Panel defaultSize="20%" minSize="12%">
               <div className="h-full rounded-lg bg-gray-900 p-4">
                 <ParticipantLog />
               </div>
-            </Panel>
+            </Panel>)}
           </Group>
         )}
       </div>
@@ -308,7 +311,7 @@ function RoomPage() {
         <Footer {...footerProp}/>
       </div>
     </div>
-    </HtmlProvider>
+  
   )
 }
 

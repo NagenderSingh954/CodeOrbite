@@ -1,11 +1,12 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Menu } from 'lucide-react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { Check, Menu } from 'lucide-react';
 import { createMenuConfig, useMenuActions } from '../toolbar/menu-config.tsx';
 import Run from '../toolbar/Run.tsx';
 import RoomAction from '../toolbar/RoomAction.tsx';
 import { getInitialsName } from '../../utils/name.ts';
 import socket from '../../utils/socket.ts';
 import { useNavigate } from 'react-router-dom';
+import HtmlCode from '../../context/code.ts';
 
 
 interface NavbarProps {
@@ -16,15 +17,12 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = () => {
 const [settings] = useState({
   modKey: "Ctrl",
-  notepad: true,
-  terminal: true,
-  webcam: true,
-  livePreview: true,
 });
 const [userName, setUserName] = useState("")
 const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 const mobileMenuRef = useRef<HTMLDivElement>(null);
 const navigate=useNavigate()
+const {notePadView,terminalView,webcampView,liveView}=useContext(HtmlCode)
 
 useEffect(() => {
   if (!mobileMenuOpen) return;
@@ -42,10 +40,10 @@ useEffect(() => {
 
 const menuButton = createMenuConfig(
   settings.modKey,
-  settings.notepad,
-  settings.terminal,
-  settings.webcam,
-  settings.livePreview
+  notePadView,
+  terminalView,
+ webcampView,
+ liveView
 );
 useEffect(()=>{
   let rawName=sessionStorage.getItem("devmeet_name")||"US"
@@ -108,7 +106,9 @@ const leaveRoom=()=>{
                   <p>{item.icon}</p>
                 <p className='mr-2'>{item.label}</p>
                 <p className='ml-auto text-[#767575]'>{item.shortcut}</p>
+                 {item.checked && <Check/>}
                 </button>
+               
               ))}
             </div>
               </div>

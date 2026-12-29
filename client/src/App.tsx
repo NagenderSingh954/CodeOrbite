@@ -3,6 +3,7 @@ import { HomePage } from './pages/HomePage.tsx';
 import { RoomPage } from './pages/RoomPage.tsx';
 import PeerProvider from './context/PeerProvider.tsx';
 import socket from './utils/socket.ts';
+import HtmlProvider from './context/Providet.tsx';
 
 function App() {
   return (
@@ -12,7 +13,10 @@ function App() {
        
         <Route path="/" element={<HomePage />} />
         
-        <Route path="/room/:roomId" element={<RoomPage />} />
+        <Route path="/room/:roomId" element={  
+          <HtmlProvider>
+            <RoomPage />
+            </HtmlProvider>} />
         
      
         <Route path="/roo/:roomId" element={<RoomPage />} />

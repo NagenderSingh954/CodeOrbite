@@ -114,6 +114,7 @@ export interface MenuItem {
   label: string;
   shortcut?: string;
   type?: "checkbox";
+  visible?: boolean
 }
 
 export interface MenuGroup {
@@ -385,6 +386,7 @@ export const createMenuConfig = (
         {
           label: "Terminal",
           icon: <Terminal className="mr-2 size-4" />,
+         
           type: "checkbox",
           checked: terminal,
           action: "toggleTerminalPanel",
@@ -425,42 +427,177 @@ export const createMenuConfig = (
   return menuConfig;
 };
 
-export const useMenuActions=()=>{
+
+export const useMenuActions = () => {
   const navigate = useNavigate();
-  const { editorRef } = useContext(HtmlCode);
-   const actionHandlers: Record<string, () => void> ={
-    openLocal:()=>{
-       const openingfile=(onFileRead: (content: string) => void)=>{
-        const input=document.createElement("input")
-        input.type="file"
-        input.onchange=async()=>{
-          const file=input.files?.[0]
-          if(!file) return;
-          const content=await file.text()
+  const { editorRef, setNotePadView, setTerminalView, setLiveView, setWebcampView } = useContext(HtmlCode);
+  const editorAction = (action: string) => {
+    const editor = editorRef.current;
+
+    if (!editor) return;
+
+    editor.focus();
+    editor.trigger("menu", action, null);
+  };
+  const actionHandlers: Record<string, () => void> = {
+    openLocal: () => {
+      const openingfile = (onFileRead: (content: string) => void) => {
+        const input = document.createElement("input")
+        input.type = "file"
+        input.onchange = async () => {
+          const file = input.files?.[0]
+          if (!file) return;
+          const content = await file.text()
           onFileRead(content)
         }
 
         input.click();
 
-       }
+      }
 
-       openingfile((s)=>{
+      openingfile((s) => {
         editorRef.current?.setValue(s);
-       })
+      })
     },
-      leaveRoom:()=>{
-     socket.disconnect();
-     localStorage.clear();
-     sessionStorage.clear();
+    leaveRoom: () => {
+      socket.disconnect();
+      localStorage.clear();
+      sessionStorage.clear();
       navigate('/')
+    },
+
+    undo: () => {
+      editorAction("undo")
+    },
+    redo: () => {
+      editorAction("redo")
+    },
+    cut: () => {
+      editorAction("editor.action.clipboardCutAction")
+    },
+    copy: () => {
+      editorAction("editor.action.clipboardCopyAction")
+    },
+    paste: () => {
+      editorAction("editor.action.clipboardPasteAction")
+    },
+    find: () => {
+      editorAction("actions.find")
+    },
+    replace: () => {
+      editorAction("editor.action.startFindReplaceAction")
+    },
+    toggleLineComment: () => {
+      editorAction("editor.action.commentLine")
+    },
+    toggleBlockComment: () => {
+      editorAction("editor.action.blockComment")
+    },
+    uppercase: () => {
+      editorAction("editor.action.transformToUppercase")
+    },
+    lowercase: () => {
+      editorAction("editor.action.transformToLowercase")
+    },
+    titleCase: () => {
+      editorAction("editor.action.transformToTitlecase")
+    },
+    sortLinesAscending: () => {
+      editorAction("editor.action.sortLinesAscending")
+    },
+    sortLinesDescending: () => {
+      editorAction("editor.action.sortLinesDescending")
+    },
+
+    selectAll: () => {
+      editorAction("editor.action.selectAll")
+    },
+    selectToBracket: () => {
+      editorAction("editor.action.selectToBracket")
+    },
+    selectHighlights: () => {
+      editorAction("editor.action.selectHighlights")
+    },
+    copyLineUp: () => {
+      editorAction("editor.action.copyLinesUpAction")
+    },
+    copyLineDown: () => {
+      editorAction("editor.action.copyLinesDownAction")
+    },
+    moveLineUp: () => {
+      editorAction("editor.action.moveLinesUpAction")
+    },
+    moveLineDown: () => {
+      editorAction("editor.action.moveLinesDownAction")
+    },
+    duplicateSelection: () => {
+      editorAction("editor.action.duplicateSelection")
+    },
+    addCursorAbove: () => {
+      editorAction("editor.action.insertCursorAbove")
+    },
+    addCursorBelow: () => {
+      editorAction("editor.action.insertCursorBelow")
+    },
+    expandSelection: () => {
+      editorAction("editor.action.smartSelect.expand")
+    },
+    shrinkSelection: () => {
+      editorAction("editor.action.smartSelect.shrink")
+    },
+
+
+    commandPalette: () => {
+      editorAction("editor.action.quickCommand")
+    },
+    zoomIn: () => {
+      editorAction("editor.action.fontZoomIn")
+    },
+    zoomOut: () => {
+      editorAction("editor.action.fontZoomOut")
+    },
+    foldAll: () => {
+      editorAction("editor.foldAll")
+    },
+    unfoldAll: () => {
+      editorAction("editor.unfoldAll")
+    },
+    toggleFold: () => {
+      editorAction("editor.toggleFold")
+    },
+    toggleNotepadPanel: () => {
+      setNotePadView(prev => !prev)
+
+
+    },
+    toggleTerminalPanel: () => {
+      setTerminalView(prev => !prev)
+    },
+    toggleWebcamPanel: () => {
+      setWebcampView(prev => !prev)
+    },
+    toggleSandpackPanel: () => {
+      setLiveView(prev => !prev)
+    },
+    manual:()=>{
+      window.open("https://github.com/NagenderSingh954/CodeOrbite","_blank", "noopener,noreferrer")
+    }
+
+
+
+
+
+
+
+
+
+
   }
 
 
-   }
+  const handleActions = (action: string) => {
 
- const handleActions=(action:string)=>{
-
-  actionHandlers[action]?.();
-}
-  return {handleActions}
+    actionHandlers[action]?.();
+  }
+  return { handleActions }
 }
