@@ -364,6 +364,8 @@ export const createMenuConfig = (
           label: "Fold All",
           icon: <FoldVertical className="mr-2 size-4" />,
           action: "foldAll",
+          shortcut: `${modKey}+K & ${modKey}+0`,
+
         },
         {
           label: "Unfold All",
@@ -430,7 +432,7 @@ export const createMenuConfig = (
 
 export const useMenuActions = () => {
   const navigate = useNavigate();
-  const { editorRef, setNotePadView, setTerminalView, setLiveView, setWebcampView } = useContext(HtmlCode);
+  const { editorRef, setNotePadView, setTerminalView, setLiveView, setWebcampView, setOpenGitHubModal } = useContext(HtmlCode);
   const editorAction = (action: string) => {
     const editor = editorRef.current;
 
@@ -458,6 +460,9 @@ export const useMenuActions = () => {
       openingfile((s) => {
         editorRef.current?.setValue(s);
       })
+    },
+    openGitHub: () => {
+      setOpenGitHubModal(true);
     },
     leaveRoom: () => {
       socket.disconnect();

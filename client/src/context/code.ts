@@ -23,6 +23,10 @@ export interface HtmlCodeContextType {
 
     webcampView: boolean;
     setWebcampView: Dispatch<SetStateAction<boolean>>;
+
+    openGitHubModal: boolean;
+    setOpenGitHubModal: Dispatch<SetStateAction<boolean>>;
+    isGithubConnected:boolean
 }
 
 const HtmlCode = createContext<HtmlCodeContextType>({
@@ -40,7 +44,11 @@ const HtmlCode = createContext<HtmlCodeContextType>({
     setLiveView: () => {},
 
     webcampView: true,
-    setWebcampView: () => {}
+    setWebcampView: () => {},
+
+    openGitHubModal: false,
+    setOpenGitHubModal: () => {},
+    isGithubConnected:false
 });
 
 export default HtmlCode;

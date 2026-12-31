@@ -3,10 +3,12 @@ import { Check, Menu } from 'lucide-react';
 import { createMenuConfig, useMenuActions } from '../toolbar/menu-config.tsx';
 import Run from '../toolbar/Run.tsx';
 import RoomAction from '../toolbar/RoomAction.tsx';
+import OpenFromGitHubModal from '../toolbar/OpenFromGitHubModal.tsx';
 import { getInitialsName } from '../../utils/name.ts';
 import socket from '../../utils/socket.ts';
 import { useNavigate } from 'react-router-dom';
 import HtmlCode from '../../context/code.ts';
+import { connectGithub } from '../../lib/auth/auth.ts';
 
 
 interface NavbarProps {
@@ -22,7 +24,7 @@ const [userName, setUserName] = useState("")
 const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 const mobileMenuRef = useRef<HTMLDivElement>(null);
 const navigate=useNavigate()
-const {notePadView,terminalView,webcampView,liveView}=useContext(HtmlCode)
+const {notePadView,terminalView,webcampView,liveView,openGitHubModal,setOpenGitHubModal}=useContext(HtmlCode)
 
 useEffect(() => {
   if (!mobileMenuOpen) return;
@@ -57,12 +59,14 @@ const leaveRoom=()=>{
   }
 
   const {handleActions}=useMenuActions()
-
+const onConnectGitHub=()=>{
+    connectGithub()
+}
 
 
 
   return (
-    <nav className='relative h-10 shrink-0 flex items-center px-2 sm:px-3 bg-[#3c3c3c] justify-between gap-2'>
+    <nav className='relative z-40 h-10 shrink-0 flex items-center px-2 sm:px-3 bg-[#3c3c3c] justify-between gap-2'>
       <div ref={mobileMenuRef} className="relative flex items-center ">
         <button
           type="button"
@@ -121,6 +125,11 @@ const leaveRoom=()=>{
       <div className='h-full shrink-0'>
           <RoomAction name={userName} onLeave={leaveRoom}/>
       </div>
+      <OpenFromGitHubModal
+        isOpen={openGitHubModal}
+        onClose={() => setOpenGitHubModal(false)}
+        onConnectGitHub={onConnectGitHub}
+      />
     </nav>
   );
 };

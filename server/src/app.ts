@@ -12,6 +12,9 @@ import { handleSignal } from './services/web-RTC.ts';
 import { handleNoteEmit } from './services/note.ts';
 import { handleUpdate } from './services/editor.ts';
 import { defaultCode } from './utils/default.ts';
+import session from "express-session";
+import crypto from 'crypto'
+import githubrounter from './routers/OAuth.routes.ts'
 
 
 const app = express()
@@ -39,12 +42,26 @@ app.use(
         credentials: true,
     })
 );
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: false,
+        sameSite: "lax"
+    }
+}));
 app.get('/user', (req: Request, res: Response) => {
 
     return res.status(200).json(
         new ApiResponce(200, { name: "hello" }, "User Detail send",)
     )
 })
+
+app.use(githubrounter)
+
+
 
 let userMap = new Map();
 let roomData=new Map();
