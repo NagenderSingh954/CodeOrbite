@@ -24,7 +24,7 @@ const [userName, setUserName] = useState("")
 const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 const mobileMenuRef = useRef<HTMLDivElement>(null);
 const navigate=useNavigate()
-const {notePadView,terminalView,webcampView,liveView,openGitHubModal,setOpenGitHubModal}=useContext(HtmlCode)
+const {notePadView,terminalView,webcampView,liveView,openGitHubModal,setOpenGitHubModal,setIsGithubConnected}=useContext(HtmlCode)
 
 useEffect(() => {
   if (!mobileMenuOpen) return;
@@ -38,6 +38,30 @@ useEffect(() => {
   document.addEventListener("mousedown", handleClickOutside);
   return () => document.removeEventListener("mousedown", handleClickOutside);
 }, [mobileMenuOpen]);
+useEffect(() => {
+    function checktheconnection(): Promise<boolean> {
+        return fetch(`${import.meta.env.VITE_SERVER_URL}/github/status`, {
+            credentials: "include"
+        })
+        .then((res) => {
+            if (!res.ok) {
+                throw new Error("Failed to check GitHub status");
+            }
+
+            return res.json();
+        })
+        .then((data) => data.connected);
+    }
+
+    checktheconnection()
+        .then((gitStatus) => {
+            setIsGithubConnected(gitStatus);
+        })
+        .catch((error) => {
+            console.error(error);
+        });
+
+}, []);
 
 
 const menuButton = createMenuConfig(

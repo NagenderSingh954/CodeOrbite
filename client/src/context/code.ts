@@ -26,7 +26,8 @@ export interface HtmlCodeContextType {
 
     openGitHubModal: boolean;
     setOpenGitHubModal: Dispatch<SetStateAction<boolean>>;
-    isGithubConnected:boolean
+    isGithubConnected:boolean,
+    setIsGithubConnected:Dispatch<SetStateAction<boolean>>
 }
 
 const HtmlCode = createContext<HtmlCodeContextType>({
@@ -48,7 +49,8 @@ const HtmlCode = createContext<HtmlCodeContextType>({
 
     openGitHubModal: false,
     setOpenGitHubModal: () => {},
-    isGithubConnected:false
+    isGithubConnected:false,
+    setIsGithubConnected:()=>{}
 });
 
 export default HtmlCode;

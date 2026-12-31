@@ -10,9 +10,10 @@ const HtmlProvider = ({ children }: { children: ReactNode }) => {
     const [liveView,setLiveView]=useState<boolean>(true);
     const [webcampView,setWebcampView]=useState<boolean>(true);
     const [openGitHubModal, setOpenGitHubModal] = useState<boolean>(false);
+    const [isGithubConnected,setIsGithubConnected] =useState<boolean>(false)
 
     return (
-        <HtmlCode.Provider value={{ code, setCode,editorRef,setNotePadView,setTerminalView,setLiveView,setWebcampView,notePadView,terminalView,liveView,webcampView,openGitHubModal,setOpenGitHubModal}}>
+        <HtmlCode.Provider value={{ code, setCode,editorRef,setNotePadView,setTerminalView,setLiveView,setWebcampView,notePadView,terminalView,liveView,webcampView,openGitHubModal,setOpenGitHubModal,isGithubConnected,setIsGithubConnected}}>
             {children}
         </HtmlCode.Provider>
     )

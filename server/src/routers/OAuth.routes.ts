@@ -1,5 +1,8 @@
 import express from "express";
 import crypto from 'crypto'
+import { asynchandler } from "../utils/asynHandler";
+import { ApiError } from "../utils/ApiError";
+import { ApiResponce } from "../utils/ApiResponce";
 
 let router=express.Router();
 
@@ -87,4 +90,61 @@ router.get("/github/status", (req, res) => {
         connected: Boolean(req.session.githubToken)
     });
 });
+
+router.get("/github/user", asynchandler(async (req, res) => {
+
+    if (!req.session.githubToken) {
+        throw new ApiError(401, "GitHub not connected");
+    }
+
+    const response = await fetch("https://api.github.com/user", {
+        headers: {
+            Authorization: `Bearer ${req.session.githubToken}`,
+            Accept: "application/vnd.github+json"
+        }
+    });
+
+    if (!response.ok) {
+        throw new ApiError(
+            response.status,
+            "Failed to fetch GitHub user"
+        );
+    }
+
+    const data = await response.json();
+
+    res.status(200).json(
+        new ApiResponce(200, data, "GitHub user fetched successfully")
+    );
+
+}));
+router.get('/github/repo',asynchandler(async(req,res)=>{
+    if(!req.session.githubToken){
+        throw new ApiError(404,"Connect the github")
+    }
+
+    let response =await fetch(
+         "https://api.github.com/user/repos?per_page=100&sort=updated",
+         {
+            headers:{
+                Authorization:`Bearer ${req.session.githubToken}`,
+                Accept: "application/vnd.github+json"
+            }
+         }
+
+    )
+
+     if (!response.ok) {
+        throw new ApiError(
+            response.status,
+            "Failed to fetch GitHub repositories"
+        );
+    }
+
+    const data = await response.json();
+
+    res.status(200).json(
+        new ApiResponce(200, data, "Repositories fetched successfully")
+    );
+}))
 export default router
