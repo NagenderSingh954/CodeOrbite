@@ -3,8 +3,54 @@ import crypto from 'crypto'
 import { asynchandler } from "../utils/asynHandler";
 import { ApiError } from "../utils/ApiError";
 import { ApiResponce } from "../utils/ApiResponce";
+import { requireGithub } from "../utils/auth.middleware";
 
 let router=express.Router();
+
+const getcontent= async (
+    fullname:string,
+    path:string='',
+    token:string,
+    branch:string
+)=>{
+        const encodedPath = path.split("/")
+        .map(encodeURIComponent)
+        .join("/");
+
+    let response=await fetch(
+        `https://api.github.com/repos/${fullname}/contents${path ? `/${encodedPath}` : ""}?ref=${encodeURIComponent(branch)}`,
+        {
+            headers:{
+                Authorization:`Bearer ${token}`,
+                Accept:'application/vnd.github+json'
+            }
+        }
+    )
+    if(!response.ok){
+         throw new ApiError(response.status, "Failed to fetch contents");
+    }
+    return await response.json();
+}
+const getbranches = async (
+    fullname: string,
+    token: string
+) => {
+    const response = await fetch(
+        `https://api.github.com/repos/${fullname}/branches?per_page=100`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/vnd.github+json"
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new ApiError(response.status, "Failed to fetch branches");
+    }
+
+    return await response.json();
+};
 
 router.get("/auth/github",(req,res)=>{
     const clientId = process.env.GITHUB_CLIENT_ID;
@@ -91,11 +137,7 @@ router.get("/github/status", (req, res) => {
     });
 });
 
-router.get("/github/user", asynchandler(async (req, res) => {
-
-    if (!req.session.githubToken) {
-        throw new ApiError(401, "GitHub not connected");
-    }
+router.get("/github/user",requireGithub,asynchandler(async (req, res) => {
 
     const response = await fetch("https://api.github.com/user", {
         headers: {
@@ -112,16 +154,16 @@ router.get("/github/user", asynchandler(async (req, res) => {
     }
 
     const data = await response.json();
+ 
 
     res.status(200).json(
         new ApiResponce(200, data, "GitHub user fetched successfully")
     );
 
 }));
-router.get('/github/repo',asynchandler(async(req,res)=>{
-    if(!req.session.githubToken){
-        throw new ApiError(404,"Connect the github")
-    }
+router.get('/github/repo',requireGithub,asynchandler(async(req,res)=>{
+
+
 
     let response =await fetch(
          "https://api.github.com/user/repos?per_page=100&sort=updated",
@@ -147,4 +189,42 @@ router.get('/github/repo',asynchandler(async(req,res)=>{
         new ApiResponce(200, data, "Repositories fetched successfully")
     );
 }))
+router.get('/github/repo/branches', requireGithub, asynchandler(async (req, res) => {
+
+    const { owner, repo } = req.query;
+    console.log("owner",owner)
+
+    if (typeof owner !== "string" || typeof repo !== "string") {
+        throw new ApiError(400, "Invalid repository details");
+    }
+
+    const data = await getbranches(
+        `${owner}`,
+        req.session.githubToken!
+    );
+
+    res.status(200).json(
+        new ApiResponce(200, data, "Branches fetched successfully")
+    );
+}));
+
+router.get('/github/repo/contents',requireGithub,asynchandler(async(req,res)=>{
+    let {owner,repo,branch,path}=req.query
+      if (
+        typeof owner !== "string" ||
+        typeof repo !== "string" ||
+        typeof branch !== "string" ||
+        typeof path !== "string"
+    ) {
+        throw new ApiError(400, "Invalid repository details");
+    }
+
+    let data=await getcontent(`${owner}/${repo}`,path,req.session.githubToken,branch)
+
+    res.status(200).json(
+        new ApiResponce(200, data, "Repo content fetched successfully")
+    );
+}))
+
+
 export default router

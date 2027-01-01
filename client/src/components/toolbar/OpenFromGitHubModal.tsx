@@ -1,6 +1,6 @@
 import { useContext, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
-import { GitBranch, Lock, Globe, Search, RefreshCw } from "lucide-react";
+import { GitBranch, Lock, Globe, Search, RefreshCw, CheckLine, ArrowBigDown, ArrowDown, ChevronsDown, ChevronDown, ChevronUp } from "lucide-react";
 import HtmlCode from "../../context/code";
 
 interface GitHubUser {
@@ -55,6 +55,9 @@ export function OpenFromGitHubModal({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reloadCount, setReloadCount] = useState(0);
+  const [repoContent,setRepoContent]=useState<any[]>([])
+  const [openIds,setOpenIds]=useState<number[]>([])
+  const [branch,setBranch]=useState([])
 
   useEffect(() => {
     if (!isOpen || !isGithubConnected) return;
@@ -77,6 +80,7 @@ export function OpenFromGitHubModal({
             signal: controller.signal,
           }),
         ]);
+
 
         if (userRes.status === 401 || repoRes.status === 401 || repoRes.status === 404) {
           if (active) {
@@ -146,6 +150,38 @@ export function OpenFromGitHubModal({
         (repo.description?.toLowerCase().includes(query) ?? false)
     );
   }, [repos, search]);
+
+
+
+  const getRepoBranch=async(id)=>{
+
+    //get the bracj iis exist the exite the fucnntion 
+      setOpenIds(prev=>
+        prev.includes(id)?
+        prev.filter(item=>item!=id)
+        :[...prev,id]
+      )
+
+      if(!openIds.includes(id)){
+        return;
+      }
+      let owner:string=user?.login;
+      let selectedrepo=repos.find(item => item.id === id);
+      let repo=selectedRepoId?.full_name;
+
+      const fetchingContent=await fetch(
+        `${import.meta.env.VITE_SERVER_URL}/github/repo/branches?${new URLSearchParams({
+          owner,
+          repo
+        })}`
+        , {
+            credentials: "include",
+          })
+       const data=await fetchingContent.json
+       setBranch(pre=>[...pre,data]) 
+       console.log(branch)
+    
+  }
 
   if (!isOpen) return null;
 
@@ -257,6 +293,7 @@ export function OpenFromGitHubModal({
                     const isSelected = selectedRepoId === repo.id;
 
                     return (
+                      <>
                       <button
                         key={repo.id}
                         type="button"
@@ -307,11 +344,28 @@ export function OpenFromGitHubModal({
                             {repo.default_branch}
                           </span>
                         </div>
+                        <div>
+
+                       
+                        <button onClick={()=>getRepoBranch(repo.id)}>
+                          {openIds.includes(repo.id)?<ChevronDown/>:<ChevronUp/>}
+                        </button>
+                         </div>
                       </button>
+                          {openIds.includes(repo.id)?
+                            <div className="">
+                              hello
+                            </div>
+                          :''}
+                      </>
+
                     );
                   })}
+                  
                 </div>
+                
               )}
+              
             </div>
           </div>
         )}
